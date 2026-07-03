@@ -6,8 +6,15 @@ import {
   Info, Mail, Phone, Database,
 } from "lucide-react";
 
+/* ───────────────────────── Brand placeholders ─────────────────────
+   De-identified showcase. [PRODUCT] is a neutral placeholder — change
+   this one line to rebrand the whole app. BUILDER credits Technoestro
+   Solutions as the shop that built the demo.                          */
+const PRODUCT = "Ascend"; // [PRODUCT] — one-line swap to rebrand everywhere
+const BUILDER = "Technoestro Solutions";
+
 /* ───────────────────────── Design tokens ─────────────────────────
-   Paramount Credit Pathway — its own identity, not a borrowed one.
+   A generic fintech-grade identity, not a borrowed one.
    Cool clinical light canvas + deep ink navy + a single jade accent
    that means one thing only: upward movement. Data is set in mono to
    read like an instrument, the wordmark + hero figures in a high-
@@ -262,6 +269,13 @@ const ProviderSignal = ({ style }) => (
   </div>
 );
 
+/* Discreet builder-ownership credit — this is a Technoestro showcase. */
+const BuilderCredit = ({ style }) => (
+  <span style={{ fontFamily: mono, fontSize: 10, color: T.inkFaint, letterSpacing: 0.2, ...style }}>
+    Built by {BUILDER}
+  </span>
+);
+
 /* ───────────────────────── Onboarding / import ─────────────────────── */
 function Connect({ onDone }) {
   const [state, setState] = useState("idle"); // idle | loading
@@ -279,7 +293,7 @@ function Connect({ onDone }) {
           <div className="flex items-center justify-center" style={{ width: 30, height: 30, borderRadius: 8, background: T.jade }}>
             <TrendingUp size={17} color="#fff" />
           </div>
-          <span style={{ fontFamily: serif, fontSize: 21, color: "#fff", fontWeight: 600 }}>Paramount</span>
+          <span style={{ fontFamily: serif, fontSize: 21, color: "#fff", fontWeight: 600 }}>{PRODUCT}</span>
         </div>
         <Card style={{ padding: 28, background: T.surface, boxShadow: T.shadowLg }}>
           <Eyebrow>Step 1 of 1 · Mortgage readiness</Eyebrow>
@@ -309,12 +323,12 @@ function Connect({ onDone }) {
                 <Lock size={15} /> Connect securely
               </button>
               <p style={{ fontFamily: sans, fontSize: 12, color: T.inkFaint, marginTop: 12, lineHeight: 1.5 }}>
-                Provider is a swappable input — Paramount isn't locked to any single vendor.
+                Provider is a swappable input — {PRODUCT} isn't locked to any single vendor.
               </p>
             </>
           ) : (
             <div className="mt-7">
-              {["Establishing secure connection", "Importing tradelines & inquiries", "Normalizing your Credit Profile", "Running the Paramount rules engine"].map((s, i) => (
+              {["Establishing secure connection", "Importing tradelines & inquiries", "Normalizing your Credit Profile", `Running the ${PRODUCT} rules engine`].map((s, i) => (
                 <div key={s} className="flex items-center gap-3 py-2 pcp-fade" style={{ ["--d"]: `${i * 0.4}s` }}>
                   <div className="flex items-center justify-center" style={{ width: 20, height: 20, borderRadius: 99, background: T.jadeWash }}>
                     <Check size={12} color={T.jade} />
@@ -330,6 +344,9 @@ function Connect({ onDone }) {
         </Card>
         <p style={{ fontFamily: sans, fontSize: 11.5, color: "#7C8AA0", textAlign: "center", marginTop: 16, lineHeight: 1.6 }}>
           Educational platform. No outcomes are guaranteed and results vary.
+        </p>
+        <p style={{ fontFamily: mono, fontSize: 10.5, color: "#6B7A90", textAlign: "center", marginTop: 8, letterSpacing: 0.3 }}>
+          Demo · illustrative data · built by {BUILDER}
         </p>
       </div>
     </div>
@@ -615,7 +632,7 @@ function AdvisorLock() {
             </span>
           </div>
           <p style={{ fontFamily: sans, fontSize: 13, color: T.inkSoft, marginTop: 4, lineHeight: 1.55 }}>
-            One-to-one strategy and dispute escalation with a Paramount advisor unlock on Pro.
+            One-to-one strategy and dispute escalation with a dedicated {PRODUCT} advisor unlock on Pro.
           </p>
         </div>
         <button disabled aria-disabled="true"
@@ -747,7 +764,7 @@ function Disputes() {
           </button>
         </Card>
         <p style={{ fontFamily: sans, fontSize: 11.5, color: T.inkFaint, lineHeight: 1.6 }}>
-          Submissions go through bureau integrations where available. Otherwise Paramount generates a compliant, ready-to-mail letter with instructions.
+          Submissions go through bureau integrations where available. Otherwise {PRODUCT} generates a compliant, ready-to-mail letter with instructions.
         </p>
 
         {/* Tier-gated advisory bridge */}
@@ -1084,12 +1101,12 @@ export default function App() {
       <DemoBadge date={demoDate} />
       <div className="flex" style={{ maxWidth: 1180, margin: "0 auto" }}>
         {/* Sidebar (desktop) */}
-        <aside className="hidden md:flex flex-col" style={{ width: 224, padding: "26px 16px", position: "sticky", top: 0, height: "100vh" }}>
+        <aside className="hidden md:flex flex-col" style={{ width: 224, padding: "26px 16px", position: "sticky", top: 0, height: "100vh", overflowY: "auto" }}>
           <div className="flex items-center gap-2 px-2 mb-9">
             <div className="flex items-center justify-center" style={{ width: 30, height: 30, borderRadius: 8, background: T.jade }}>
               <TrendingUp size={17} color="#fff" />
             </div>
-            <span style={{ fontFamily: serif, fontSize: 20, color: T.ink, fontWeight: 600 }}>Paramount</span>
+            <span style={{ fontFamily: serif, fontSize: 20, color: T.ink, fontWeight: 600 }}>{PRODUCT}</span>
           </div>
           <nav className="space-y-1">
             {NAV.map((n) => (
@@ -1110,6 +1127,7 @@ export default function App() {
               </div>
             </div>
             <ProviderSignal style={{ paddingLeft: 4 }} />
+            <BuilderCredit style={{ paddingLeft: 4, display: "block" }} />
           </div>
         </aside>
 
@@ -1120,7 +1138,7 @@ export default function App() {
             <div className="flex items-center justify-center" style={{ width: 28, height: 28, borderRadius: 8, background: T.jade }}>
               <TrendingUp size={15} color="#fff" />
             </div>
-            <span style={{ fontFamily: serif, fontSize: 19, color: T.ink, fontWeight: 600 }}>Paramount</span>
+            <span style={{ fontFamily: serif, fontSize: 19, color: T.ink, fontWeight: 600 }}>{PRODUCT}</span>
           </div>
 
           {screen === "home" && <Dashboard realized={realized} ceiling={PROFILE.planCeiling} tasks={tasks} toggle={toggle} go={setScreen} />}
@@ -1128,9 +1146,10 @@ export default function App() {
           {screen === "disputes" && <Disputes />}
           {screen === "progress" && <Progress realized={realized} tasks={tasks} />}
 
-          {/* Provider signal — visible on mobile too */}
-          <div className="md:hidden mt-8 flex justify-center">
+          {/* Provider signal + builder credit — visible on mobile too */}
+          <div className="md:hidden mt-8 flex flex-col items-center gap-2">
             <ProviderSignal />
+            <BuilderCredit />
           </div>
         </main>
       </div>
